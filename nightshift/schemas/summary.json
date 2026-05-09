@@ -1,0 +1,20 @@
+{
+	"type": "object",
+	"properties": {
+		"status": {
+			"type": "string",
+			"enum": ["done", "partial", "failed", "skipped", "analysis"],
+			"description": "Overall outcome: done, partial, failed, skipped, or analysis-only."
+		},
+		"summary": {
+			"type": "string",
+			"description": "Brief past-tense outcome summary for the digest line. Three sentences maximum."
+		},
+		"action": {
+			"type": "string",
+			"description": "Short uppercase next action for morning review, imperative, in 1~5 words."
+		}
+	},
+	"required": ["status", "summary", "action"],
+	"additionalProperties": false
+}

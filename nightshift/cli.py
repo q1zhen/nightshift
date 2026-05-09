@@ -85,11 +85,12 @@ def run_project(project: Path) -> tuple[str, str | None]:
 				"existing nightshift work",
 			)
 		
-		git_commit_all(project, "chore: saved WIP for nightshift run")
-
 		current_branch = get_current_branch(project)
+		git_commit_all(project, "chore: saved WIP for nightshift run")
+		print(f"Committed WIP on branch <{current_branch}>")
+
 		run_git(["checkout", "-b", NIGHTSHIFT_BRANCH], project)
-		print(f"Checked out {NIGHTSHIFT_BRANCH} branch.")
+		print(f"Checked out from <{current_branch}> to <{NIGHTSHIFT_BRANCH}>")
 
 		started_at = datetime.now().astimezone()
 		runs_dir = project / ".nightshift" / "runs"
@@ -99,24 +100,33 @@ def run_project(project: Path) -> tuple[str, str | None]:
 			f"# Nightshift run {started_at.isoformat(timespec='seconds')}\n\n",
 			encoding="utf-8",
 		)
+		print(f"Created run log at {log_path}")
 
+		print("Running bug fixer ... ", end="", flush=True)
 		fixer_output = run_agent(project, "FIXER")
 		append_run_log(log_path, "Bug Fixes", fixer_output)
 		git_commit_all(project, "docs: finished all bugfixes")
+		print("Done.")
 
+		print("Running to-do manager ... ", end="", flush=True)
 		todo_output = run_agent(project, "TODO_MANAGER")
 		append_run_log(log_path, "To-Do Manager", todo_output)
 		git_commit_all(project, "docs: updated TODO.md and all plans")
+		print("Done.")
 
+		print("Running implementer ... ", end="", flush=True)
 		implementer_output = run_agent(project, "IMPLEMENTER")
 		append_run_log(log_path, "Implementation", implementer_output)
 		git_commit_all(project, "docs: implemented all plans")
+		print("Done.")
 
+		print("Generating summary ... ", end="", flush=True)
 		summary_prompt = (PROMPT_DIR / "SUMMARY.md").read_text(encoding="utf-8").strip() \
 			.replace("[log]", f".nightshift/runs/{log_path.name}") \
 			.replace("[nightshift]", NIGHTSHIFT_BRANCH) \
 			.replace("[original]", current_branch)
 		summary_output = run_agent_by_prompt(project, summary_prompt, SUMMARY_SCHEMA)
+		print("Done.")
 		return summary_output, None
 
 	except Exception as exc:
@@ -154,13 +164,14 @@ def main() -> int:
 	reset_digest()
 	had_errors = False
 	for project in projects:
-		print(f"\n==> Running {project.name}")
+		print(f"\nRunning {project.name}")
 		if not is_git_repo(project): 
-			print(f"Skipped because {project} is not a git repository.")
+			print(f"Skipped because {project} is not a git repository")
 			continue
 		message, error = run_project(project)
 		line = ""
 		if error:
+			print(f"Error [{error}] occurred: {message}")
 			line = f"❌ **{project.name}**\n{message}\n{error}\n"
 		else:
 			summary = json.loads(message)
@@ -171,6 +182,6 @@ def main() -> int:
 		had_errors = had_errors or bool(error)
 		print(f"{project.name}: {'failed' if error else 'ok'}")
 
-	print(f"\nDigest written: {DIGEST}")
+	print(f"\nDigest written to {DIGEST}")
 
 	return 1 if had_errors else 0

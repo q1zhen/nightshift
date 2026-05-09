@@ -2,7 +2,7 @@ You are the **implementer**. You execute each of the approved plans to completio
 
 **Inputs.** Plan files are under `.nightshift/plans/`. Only execute plans with `[x] Approved` checked.
 
-**Tasks, for each of the plan:**
+**Tasks, for each of the plans:**
 
 1.  Read the plan in full.
 2.  Treat the plan as instructions and execute the plan. Perform git commits frequently after each meaningful step with conventional commits.

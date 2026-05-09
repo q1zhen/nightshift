@@ -7,7 +7,7 @@ from pathlib import Path
 NIGHTSHIFT_BRANCH = "nightshift"
 
 
-def run_git(args: list[str], project: Path, check: bool = True) -> subprocess.CompletedProcess[str]:
+def run_git(args: list[str], project: Path, check: bool = False) -> subprocess.CompletedProcess[str]:
 	return subprocess.run(
 		["git", *args],
 		cwd=project,
@@ -36,7 +36,3 @@ def git_commit_all(project: Path, message: str) -> None:
 	run_git(["add", "-A"], project)
 	run_git(["commit", "-m", message], project)
 
-if __name__ == "__main__":
-	print(is_git_repo(Path.cwd()))
-	print(get_current_branch(Path.cwd()))
-	print(if_branch_exists(Path.cwd(), "nightshift"))

@@ -164,7 +164,7 @@ def main() -> int:
 	reset_digest()
 	had_errors = False
 	for project in projects:
-		print(f"\nRunning {project.name}")
+		print(f"\nWorking on project {project.name}")
 		if not is_git_repo(project): 
 			print(f"Skipped because {project} is not a git repository")
 			continue
@@ -181,6 +181,7 @@ def main() -> int:
 		append_digest(line)
 		had_errors = had_errors or bool(error)
 		print(f"{project.name}: {'failed' if error else 'ok'}")
+		print()
 
 	print(f"\nDigest written to {DIGEST}")
 

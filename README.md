@@ -1,6 +1,6 @@
 # Nightshift
 
-Nightshift is a small Python orchestrator for running `codex exec` across local projects overnight. It finds active projects, cleans up their worktrees, switches to a `nightshift` branch, asks Codex to prepare and work through local project tasks, then writes a morning digest to `~/.nightshift/daily-digest.md`.
+Nightshift is a small Python orchestrator for running `codex exec` across local projects overnight. It finds active projects, commits any current work as WIP, switches to a `nightshift` branch, asks Codex to prepare and work through local project tasks, then writes a morning digest to `~/.nightshift/daily-digest.md`.
 
 ## Requirements
 

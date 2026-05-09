@@ -15,7 +15,7 @@ def run_agent(project: Path, prompt_name: str, schema: Path | None = None) -> st
 def run_agent_by_prompt(project: Path, prompt: str, schema: Path | None = None) -> str:
 	command = ["codex", "exec"]
 	if schema: command.extend(["--output-schema", str(schema)])
-	command.extend(["--sandbox", "workspace-write", prompt])
+	command.extend(["--yolo", prompt])
 
 	result = subprocess.run(
 		command,

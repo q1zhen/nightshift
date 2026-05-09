@@ -8,7 +8,7 @@
 		},
 		"summary": {
 			"type": "string",
-			"description": "Brief past-tense outcome summary for the digest line. Three sentences maximum."
+			"description": "Brief past-tense outcome summary for the digest line. One sentence."
 		},
 		"action": {
 			"type": "string",

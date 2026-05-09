@@ -106,19 +106,19 @@ def run_project(project: Path) -> tuple[str, str | None]:
 		fixer_output = run_agent(project, "FIXER")
 		append_run_log(log_path, "Bug Fixes", fixer_output)
 		git_commit_all(project, "docs: finished all bugfixes")
-		print("Done.")
+		print("Done")
 
 		print("Running to-do manager ... ", end="", flush=True)
 		todo_output = run_agent(project, "TODO_MANAGER")
 		append_run_log(log_path, "To-Do Manager", todo_output)
 		git_commit_all(project, "docs: updated TODO.md and all plans")
-		print("Done.")
+		print("Done")
 
 		print("Running implementer ... ", end="", flush=True)
 		implementer_output = run_agent(project, "IMPLEMENTER")
 		append_run_log(log_path, "Implementation", implementer_output)
 		git_commit_all(project, "docs: implemented all plans")
-		print("Done.")
+		print("Done")
 
 		print("Generating summary ... ", end="", flush=True)
 		summary_prompt = (PROMPT_DIR / "SUMMARY.md").read_text(encoding="utf-8").strip() \
@@ -126,7 +126,7 @@ def run_project(project: Path) -> tuple[str, str | None]:
 			.replace("[nightshift]", NIGHTSHIFT_BRANCH) \
 			.replace("[original]", current_branch)
 		summary_output = run_agent_by_prompt(project, summary_prompt, SUMMARY_SCHEMA)
-		print("Done.")
+		print("Done")
 		return summary_output, None
 
 	except Exception as exc:
